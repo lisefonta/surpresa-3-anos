@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="utf-8">
+<title>3 anos de nós</title>
+
+<style>
+
+body{
+background: linear-gradient(to bottom, #dff6ff, #ffffff);
+font-family: Arial, sans-serif;
+text-align: center;
+padding: 40px;
+margin:0;
+}
+
+#abertura{
+position: fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background: linear-gradient(to bottom, #dff6ff, #ffffff);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:38px;
+color:#333;
+text-align:center;
+padding:40px;
+transition: opacity 2s;
+z-index:10;
+}
+
+#conteudo{
+opacity:0;
+transition: opacity 2s;
+}
+
+h1{
+font-size:40px;
+color:#333;
+margin-bottom:10px;
+}
+
+#contador{
+font-size:22px;
+margin-bottom:30px;
+color:#444;
+}
+
+p{
+max-width:700px;
+margin:auto;
+font-size:18px;
+line-height:1.7;
+color:#444;
+}
+
+.fotos{
+margin-top:40px;
+}
+
+.fotos img{
+width:260px;
+margin:12px;
+border-radius:12px;
+box-shadow:0px 6px 15px rgba(0,0,0,0.2);
+transition: transform 0.3s;
+}
+
+.fotos img:hover{
+transform: scale(1.05);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="abertura">
+Antes de tudo… eu só queria te lembrar de uma coisa: <br><br>
+<strong>eu te amo.</strong> ❤️
+</div>
+
+<div id="conteudo">
+
+<h1>Feliz 3 anos de nós 💙</h1>
+
+<div id="contador"></div>
+
+<p>
+Hoje fazem três anos desde que nossas vidas se encontraram, e é impossível olhar para trás sem sentir uma imensa gratidão por tudo que construímos juntos. 
+Desde aquele primeiro momento, algo em mim soube que você seria alguém especial, mas com o tempo percebi que você se tornou muito mais do que isso.
+
+Você se tornou meu abrigo nos dias difíceis, meu sorriso nos dias bons e a pessoa com quem eu quero dividir cada pequeno momento da vida. 
+Estar ao seu lado me ensinou o verdadeiro significado de companheirismo, carinho e amor.
+
+Cada foto aqui é um pedacinho da nossa história, uma lembrança de tudo que vivemos e de tudo que ainda vamos viver. 
+E se eu pudesse escolher mil vezes, em mil vidas diferentes, ainda assim escolheria você.
+
+Obrigado por caminhar ao meu lado, por cuidar de mim e por fazer da minha vida um lugar mais feliz.
+
+Feliz três anos de nós.  
+E que este seja apenas o começo de toda a nossa história. ❤️
+</p>
+
+<div class="fotos">
+
+<img src="../Imagens/eu-e-voce-sempre.jpg">
+<img src="../Imagens/fazendo-parte-das-suas-conquistas.jpg">
+<img src="../Imagens/SOU-NOIVAAAAAA.jpg">
+
+</div>
+
+</div>
+
+<audio id="musica" loop>
+<source src="../musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+setTimeout(function(){
+
+document.getElementById("abertura").style.opacity = "0";
+document.getElementById("conteudo").style.opacity = "1";
+
+setTimeout(function(){
+document.getElementById("abertura").style.display="none";
+},2000);
+
+document.getElementById("musica").play();
+
+},3500);
+
+
+
+window.onload = function(){
+
+const dataInicio = new Date(2023,4,30);
+
+function atualizarContador(){
+
+const hoje = new Date();
+
+let anos = hoje.getFullYear() - dataInicio.getFullYear();
+let meses = hoje.getMonth() - dataInicio.getMonth();
+let dias = hoje.getDate() - dataInicio.getDate();
+
+if(dias < 0){
+meses--;
+dias += 30;
+}
+
+if(meses < 0){
+anos--;
+meses += 12;
+}
+
+document.getElementById("contador").innerHTML =
+"Estamos juntos há <br><strong>" +
+anos + " anos, " +
+meses + " meses e " +
+dias + " dias</strong> ❤️";
+
+}
+
+atualizarContador();
+
+}
+
+</script>
+
+</body>
+</html>
